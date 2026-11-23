@@ -211,6 +211,10 @@ main h2::after { content: ""; flex: 1; height: 0.6pt; background: var(--line); }
 .certs-side .expired .code { background: rgba(255,255,255,0.12); color: var(--on-night-muted); }
 .certs-side .expired > span:nth-child(2) { color: var(--on-night-muted); }
 @media screen { .toolbar .reminder { flex-basis: 100%; margin: 0; text-align: center; color: #ffd27a; font-weight: 600; } }
+@media screen {
+  .toolbar .problems { flex-basis: 100%; margin: 0; padding: 8px 12px 8px 28px; border-radius: 8px; background: #4a1620; color: #ffc9cf; font-weight: 500; }
+  .toolbar .problems li + li { margin-top: 4px; }
+}
 [hidden] { display: none !important; }
 
 /* Con le certificazioni la colonna laterale si compatta, e il 110 e lode resta nel corpo */

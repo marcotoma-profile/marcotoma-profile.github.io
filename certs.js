@@ -47,38 +47,64 @@ window.Certs = (() => {
   const shortName = (name) => name.replace(/^Microsoft Certified:\s*/i, "");
 
   async function load(path = "certifications.json") {
-    const empty = { valid: [], planned: [], transcript: null };
+    const problems = [];
+    const result = (valid = [], planned = [], transcript = null) => {
+      problems.forEach((p) => console.warn("[certificazioni] " + p));
+      return { valid, planned, transcript, problems };
+    };
+
     let data;
     try {
       const res = await fetch(path, { cache: "no-cache" });
-      if (!res.ok) return empty;
-      data = await res.json();
+      if (!res.ok) {
+        problems.push(`${path} non trovato online (HTTP ${res.status}). Controlla che sia stato committato e pubblicato.`);
+        return result();
+      }
+      const text = await res.text();
+      try {
+        data = JSON.parse(text);
+      } catch (e) {
+        problems.push(`${path} non è un JSON valido (${e.message}). Spesso è una virgola dopo l’ultima voce o una virgoletta mancante.`);
+        return result();
+      }
     } catch (e) {
-      return empty;
+      problems.push(`Impossibile leggere ${path}: ${e.message}`);
+      return result();
     }
-    const list = Array.isArray(data && data.certifications) ? data.certifications : [];
+
+    if (!data || !Array.isArray(data.certifications)) {
+      problems.push(`In ${path} manca l’elenco "certifications" (deve essere una lista tra parentesi quadre).`);
+      return result();
+    }
+
     const now = today();
     const valid = [];
     const planned = [];
 
-    for (const c of list) {
-      if (!c || typeof c.name !== "string" || !c.name.trim()) continue;
-      if (c.type !== undefined && c.type !== "certification") {
-        console.info(`Ignorato “${c.name}”: tipo ${c.type}, non è una certificazione.`);
-        continue;
-      }
+    data.certifications.forEach((c, i) => {
+      const label = c && typeof c.name === "string" && c.name.trim() ? `“${c.name.trim()}”` : `la voce n. ${i + 1}`;
+      if (!c || typeof c !== "object") { problems.push(`La voce n. ${i + 1} non è un oggetto { … }: ignorata.`); return; }
+      if (typeof c.name !== "string" || !c.name.trim()) { problems.push(`Manca "name" nella voce n. ${i + 1}: ignorata.`); return; }
+      if (c.type !== undefined && c.type !== "certification") { problems.push(`${label} ha type "${c.type}", non è una certificazione: ignorata.`); return; }
       const code = typeof c.code === "string" ? c.code.trim() : "";
 
       if (c.status === "planned") {
         if (data.showPlanned === true) planned.push({ name: c.name.trim(), short: shortName(c.name.trim()), code, target: MONTH.test(c.target || "") ? c.target : "" });
-        continue;
+        return;
       }
-      if (!DATE.test(c.earned || "")) continue;
-      if (c.expires && !DATE.test(c.expires)) continue;
+      if (!DATE.test(c.earned || "")) {
+        problems.push(`${label}: "earned" deve essere una data nel formato AAAA-MM-GG (trovato: ${JSON.stringify(c.earned)}). Ignorata.`);
+        return;
+      }
+      if (c.expires && !DATE.test(c.expires)) {
+        problems.push(`${label}: "expires" deve essere nel formato AAAA-MM-GG (trovato: ${JSON.stringify(c.expires)}). Ignorata.`);
+        return;
+      }
+      if (c.verify && !safeUrl(c.verify)) problems.push(`${label}: il link "verify" non è un indirizzo https di learn.microsoft.com, quindi non viene mostrato.`);
+
       const expired = Boolean(c.expires && c.expires < now);
       // Il rinnovo Microsoft si apre nei 180 giorni prima della scadenza.
-      const renewFrom = c.expires ? addDays(c.expires, -180) : null;
-      const renewOpen = Boolean(c.expires && !expired && renewFrom <= now);
+      const renewOpen = Boolean(c.expires && !expired && addDays(c.expires, -180) <= now);
 
       valid.push({
         expired,
@@ -90,11 +116,11 @@ window.Certs = (() => {
         expires: c.expires || null,
         verify: safeUrl(c.verify),
       });
-    }
+    });
 
     // Prima le valide, poi le scadute; dentro ciascun gruppo dalla più recente.
     valid.sort((a, b) => (a.expired - b.expired) || b.earned.localeCompare(a.earned));
-    return { valid, planned, transcript: safeUrl(data.transcript) };
+    return result(valid, planned, safeUrl(data.transcript));
   }
 
   return { load, formatMonth, formatDay };

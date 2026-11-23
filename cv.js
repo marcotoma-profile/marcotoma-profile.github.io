@@ -25,7 +25,20 @@
     const wrap = document.querySelector(".certs-wrap");
     const list = wrap && wrap.querySelector(".certs-side");
     if (!list) return;
-    const { valid, planned } = await Certs.load();
+    const { valid, planned, problems } = await Certs.load();
+
+    // Problemi nel file dati: mostrati solo a schermo, nella barra in alto.
+    const bar = document.querySelector(".toolbar");
+    if (problems.length && bar) {
+      const box = document.createElement("ul");
+      box.className = "problems";
+      for (const p of problems) {
+        const li = document.createElement("li");
+        li.textContent = p;
+        box.append(li);
+      }
+      bar.append(box);
+    }
     if (!valid.length && !planned.length) return;
 
     const item = (c, when, cls) => {
@@ -53,7 +66,6 @@
 
     // Promemoria solo a schermo, nella barra in alto: non finisce nel PDF.
     const due = valid.filter((c) => c.renewOpen || c.expired);
-    const bar = document.querySelector(".toolbar");
     if (due.length && bar) {
       const note = document.createElement("p");
       note.className = "reminder";
