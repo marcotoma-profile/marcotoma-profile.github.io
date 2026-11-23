@@ -25,7 +25,7 @@ Le certificazioni vivono in un solo file, `certifications.json`. Da lì le leggo
 | `name` | sì | Il nome ufficiale, come compare su Microsoft Learn. Il prefisso “Microsoft Certified:” viene tolto in automatico nella visualizzazione. |
 | `code` | no | Il codice dell’esame associato (es. SC-300). |
 | `earned` | sì | Data di conseguimento, formato `AAAA-MM-GG`. |
-| `expires` | no | Data di scadenza. Le certificazioni Fundamentals non scadono: ometti il campo. Quando la data passa, la certificazione resta visibile ma marcata “Scaduta”, in fondo all’elenco. |
+| `expires` | no | Data di scadenza, `AAAA-MM-GG`. Se su Microsoft Learn la scadenza è “N/D” (le certificazioni Fundamentals non scadono), scrivi `"n/d"` oppure ometti il campo. Quando la data passa, la certificazione resta visibile ma marcata “Scaduta”, in fondo all’elenco. |
 | `verify` | no | Link di verifica pubblico. Sono accettati solo link `https://learn.microsoft.com/...`; gli altri vengono scartati. |
 
 **Dove trovi il link `verify`:** Microsoft Learn › Profilo › Certificazioni › *Visualizza i dettagli della certificazione* › *Condividi*. Il profilo Learn deve essere pubblico, altrimenti chi apre il link non riesce a verificarla.

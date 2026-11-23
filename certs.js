@@ -96,8 +96,12 @@ window.Certs = (() => {
         problems.push(`${label}: "earned" deve essere una data nel formato AAAA-MM-GG (trovato: ${JSON.stringify(c.earned)}). Ignorata.`);
         return;
       }
+      // "n/d", "N/A", "-", stringa vuota o null: la certificazione non ha scadenza (come mostra Microsoft Learn).
+      const noExpiry = c.expires === undefined || c.expires === null ||
+        (typeof c.expires === "string" && /^\s*(n\/?d|n\/?a|-+|)\s*$/i.test(c.expires));
+      if (noExpiry) c = { ...c, expires: null };
       if (c.expires && !DATE.test(c.expires)) {
-        problems.push(`${label}: "expires" deve essere nel formato AAAA-MM-GG (trovato: ${JSON.stringify(c.expires)}). Ignorata.`);
+        problems.push(`${label}: "expires" deve essere una data AAAA-MM-GG oppure "n/d" se non scade (trovato: ${JSON.stringify(c.expires)}). Ignorata.`);
         return;
       }
       if (c.verify && !safeUrl(c.verify)) problems.push(`${label}: il link "verify" non è un indirizzo https di learn.microsoft.com, quindi non viene mostrato.`);
