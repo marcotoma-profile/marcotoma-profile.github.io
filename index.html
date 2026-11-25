@@ -14,6 +14,7 @@
   <script src="theme.js"></script>
   <script src="certs.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="contact.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -32,9 +33,9 @@
 
         <ul class="links">
           <li>
-            <a href="mailto:toma.marco200@gmail.com">
+            <a href="#contatti">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
-              toma.marco200@gmail.com
+              Scrivimi
             </a>
           </li>
           <li>
@@ -56,6 +57,7 @@
           <a href="#tesi">Tesi</a>
           <a href="#percorso">Percorso</a>
           <a href="#competenze">Competenze</a>
+          <a href="#contatti">Contatti</a>
         </nav>
 
         <button class="theme" type="button" aria-label="Cambia tema chiaro o scuro">
@@ -201,6 +203,42 @@
             </ul>
           </div>
         </div>
+      </section>
+
+      <section id="contatti" aria-labelledby="contatti-t">
+        <h2 id="contatti-t" class="section-title">Contatti</h2>
+        <p class="contact-lede">Per un’opportunità di lavoro, una collaborazione o anche solo una domanda, scrivimi qui. Il messaggio mi arriva via email e ti rispondo all’indirizzo che indichi.</p>
+
+        <form class="contact-form" novalidate>
+          <div class="field">
+            <label for="cf-name">Nome</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          </div>
+          <div class="field field-wide">
+            <label for="cf-message">Messaggio</label>
+            <textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="4000"></textarea>
+            <span class="counter" aria-hidden="true">0 / 4000</span>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="cf-website">Lascia vuoto questo campo</label>
+            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-foot">
+            <button class="send" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6-8-2Z"/><path d="m12 14 8-10"/></svg>
+              <span>Invia messaggio</span>
+            </button>
+            <p class="privacy">Nome, email e messaggio servono solo a risponderti: vengono inoltrati a me via email e non sono salvati sul sito. Per limitare gli abusi viene registrata un’impronta pseudonimizzata del tuo indirizzo IP, che cambia ogni giorno.</p>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <noscript><p class="form-status is-error">Per inviare il modulo serve JavaScript.</p></noscript>
+        </form>
       </section>
 
       <footer>

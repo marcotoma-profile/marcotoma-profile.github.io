@@ -1,0 +1,14 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "",
+    "ACS_CONNECTION_STRING": "endpoint=https://NOME.communication.azure.com/;accesskey=...",
+    "CONTACT_FROM": "DoNotReply@xxxxxxxx.azurecomm.net",
+    "CONTACT_TO": "toma.marco200@gmail.com",
+    "STORAGE_CONNECTION_STRING": "DefaultEndpointsProtocol=https;AccountName=...;AccountKey=...;EndpointSuffix=core.windows.net",
+    "RATE_LIMIT_SALT": "una-stringa-casuale-lunga",
+    "RATE_LIMIT_PER_HOUR": "3",
+    "RATE_LIMIT_PER_DAY_GLOBAL": "30"
+  }
+}
