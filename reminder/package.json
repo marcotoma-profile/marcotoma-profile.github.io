@@ -1,0 +1,17 @@
+{
+  "name": "cv-renewal-reminder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Promemoria giornaliero per il rinnovo delle certificazioni",
+  "main": "src/functions/*.js",
+  "type": "commonjs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "func start",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@azure/communication-email": "1.1.0",
+    "@azure/functions": "4.17.0"
+  }
+}

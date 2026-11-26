@@ -11,6 +11,10 @@
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"
       }
+    },
+    {
+      "route": "/reminder/*",
+      "statusCode": 404
     }
   ]
 }

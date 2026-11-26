@@ -1,0 +1,14 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "CERTS_URL": "https://tuodominio/certifications.json",
+    "ACS_CONNECTION_STRING": "endpoint=https://NOME.communication.azure.com/;accesskey=...",
+    "CONTACT_FROM": "DoNotReply@xxxxxxxx.azurecomm.net",
+    "REMINDER_TO": "toma.marco200@gmail.com",
+    "REMINDER_SCHEDULE": "0 0 6 * * *",
+    "DRY_RUN": "true",
+    "REMINDER_TODAY": ""
+  }
+}

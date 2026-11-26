@@ -1,0 +1,55 @@
+name: Deploy promemoria rinnovi
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "reminder/**"
+      - ".github/workflows/deploy-reminder.yml"
+  workflow_dispatch:
+
+# Permessi minimi: lettura del codice e token OIDC per l'accesso ad Azure.
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-reminder
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: reminder
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Installa e testa
+        run: |
+          npm ci
+          npm test
+
+      - name: Tieni solo le dipendenze di produzione
+        run: npm prune --omit=dev
+
+      # Nessun segreto salvato in GitHub: il token OIDC di questo workflow viene scambiato con un token Azure,
+      # grazie alla credenziale federata configurata sulla managed identity.
+      - name: Accesso ad Azure (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Distribuisci sulla Function App
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ vars.AZURE_FUNCTIONAPP_NAME }}
+          package: reminder
