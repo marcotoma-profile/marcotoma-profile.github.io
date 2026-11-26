@@ -40,7 +40,7 @@ api_location: "api"
 output_location: ""
 ```
 
-Il runtime è già impostato su Node.js 22 in `staticwebapp.config.json`.
+Il runtime è impostato su Node.js 22 in `staticwebapp.config.json`. È la versione più recente supportata dalle managed functions della Static Web App al momento della scrittura; Node.js 22 è supportato fino al 30 aprile 2027. Quando la documentazione “Languages and runtimes” di Static Web Apps elencherà `node:24`, basterà cambiare quel valore e `engines` in `package.json`.
 
 **2. Storage per i limiti di frequenza.**
 1. Crea uno Storage Account (Standard, LRS).

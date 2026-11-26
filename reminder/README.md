@@ -36,7 +36,7 @@ Le certificazioni con scadenza `n/d` vengono ignorate. Se il file contiene error
 
 **0. Budget e sottoscrizione.** Come per il modulo di contatto: sottoscrizione personale, con avviso di budget attivo.
 
-**1. Function App.** Crea una Function App con piano **Flex Consumption**, stack **Node.js 22**, sistema operativo Linux. Lascia creare un nuovo storage account e attiva **Application Insights**. Se il wizard propone l’autenticazione allo storage tramite managed identity, sceglila: un segreto in meno da gestire.
+**1. Function App.** Crea una Function App con piano **Flex Consumption**, stack **Node.js 24**, sistema operativo Linux. Lascia creare un nuovo storage account e attiva **Application Insights**. Se il wizard propone l’autenticazione allo storage tramite managed identity, sceglila: un segreto in meno da gestire.
 
 **2. Managed identity e Key Vault.**
 1. Nella Function App, Identità › Assegnata dal sistema › **Attivato**. Ora l’app ha un’identità in Entra ID, senza password da gestire.
